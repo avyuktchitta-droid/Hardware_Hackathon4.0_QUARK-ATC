@@ -1,0 +1,18 @@
+{
+  "schema": "firmgen.ml.board_probe.v1",
+  "chip": "esp32c6",
+  "revision": "v0.2",
+  "flash_bytes": 4194304,
+  "psram_bytes": null,
+  "psram_vendor": null,
+  "features": [
+    "Wi-Fi 6",
+    "BT 5 (LE)",
+    "IEEE802.15.4",
+    "Single Core + LP Core",
+    "160MHz",
+    "Embedded Flash 4MB"
+  ],
+  "port": "COM7",
+  "at": "2026-12-18T05:41:01Z"
+}

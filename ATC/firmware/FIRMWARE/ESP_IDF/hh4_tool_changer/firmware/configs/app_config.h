@@ -1,0 +1,59 @@
+/** @file app_config.h
+ * @brief HH4 wiring supplied by the operator and bounded runtime resources.
+ * GPIO values refer to MCU numbers, not connector labels.
+ */
+#ifndef APP_CONFIG_H
+#define APP_CONFIG_H
+#define APP_PRODUCT_NAME "HH4 PS07"
+#define APP_MAG1_GPIO 18
+#define APP_MAG2_GPIO 19
+#define APP_MAG3_GPIO 20
+#define APP_MAG4_GPIO 21
+#define APP_STEP_GPIO 22
+#define APP_DIR_GPIO 23
+#define APP_ENABLE_GPIO 7
+#define APP_LATCH_GPIO 6
+#define APP_ID_MSB_GPIO 3
+#define APP_ID_MID_GPIO 2
+#define APP_ID_LSB_GPIO 1
+#define APP_TOP_GPIO 0
+#define APP_BOTTOM_GPIO 14
+#define APP_IR_GPIO 4
+#define APP_UART_TX_GPIO 16
+#define APP_UART_RX_GPIO 17
+#define APP_SERIAL_BAUD 115200
+#define APP_LINE_BYTES 150U
+#define APP_MAX_ARGUMENTS 12U
+#define APP_COMMAND_DEPTH 8U
+#define APP_TX_DEPTH 24U
+#define APP_TX_BYTES 512U
+#define APP_UART_BUFFER_BYTES 2048U
+#define APP_TASK_STACK_BYTES 6144U
+#define APP_MONITOR_PERIOD_MS 1U
+#define APP_TELEMETRY_PERIOD_MS 100U
+#define APP_IDLE_PERIOD_MS 1U
+#define APP_MAG_STEP_US 3500U
+#define APP_IR_DEBOUNCE_US 1500U
+#define APP_Z_STEP_US 4000U
+#define APP_STEP_HIGH_US 4U
+#define APP_DIRECTION_SETUP_US 3000U
+#define APP_ENDPOINT_DEBOUNCE_US 15000U
+#define APP_ORIGIN_DEBOUNCE_US 10000U
+#define APP_OVERLAP_US 15000U
+#define APP_Z_TIMEOUT_US 45000000ULL
+#define APP_ID_SAMPLE_US 5000U
+#define APP_ID_SAMPLES 5U
+#define APP_IR_ATTEMPTS 4U
+#define APP_CENTER_SETTLE_US 80000U
+#define APP_LATCH_DEFAULT_SETTLE_MS 350U
+#define APP_LATCH_FREQUENCY_HZ 50U
+#define APP_LATCH_PERIOD_US 20000U
+#define APP_LATCH_DUTY_SCALE 16384U
+#define APP_TRACE_CAPACITY 24U
+#define APP_WATCH_PERIOD_US 50000U
+#define APP_WAIT_SLICE_US 1000U
+#define APP_TIMER_RESOLUTION_HZ 1000000U
+#define APP_TIMER_TIMEOUT_MS 100U
+/* Allows the default IDF tick period; not a measured emergency-stop bound. */
+#define APP_INPUT_STALE_US 100000U
+#endif

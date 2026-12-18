@@ -1,0 +1,11 @@
+# Auto-generated defaults for the standard project layout.
+CONFIG_IDF_TARGET="esp32c6"
+# A task stuck past the task watchdog's timeout resets the board instead of warning forever.
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_INIT=y
+CONFIG_ESP_TASK_WDT_PANIC=y
+# --- firmgen_telemetry (auto) ---
+CONFIG_FREERTOS_USE_TRACE_FACILITY=y
+CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y
+CONFIG_FREERTOS_RUN_TIME_STATS_USING_ESP_TIMER=y
+CONFIG_FG_TELEMETRY_PROFILE_DEBUG=y
