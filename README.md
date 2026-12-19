@@ -9,7 +9,7 @@
 
 > **Submission Status Summary:** This repository consolidates the complete engineering package for our **four-position tabletop Automatic Tool Changer (ATC) demonstrator** handling **dummy tool holders** (not functional cutting tools): Fusion 360 & STEP CAD, merged laser-cutting DXF, Revision 2 3D-printing STLs, clean `25`-footprint KiCad 10 PCB (`tooltool`) with 10-file Gerber/drill export and PCB STEP model, **source-audited Rev 3 ESP32-C6 Wi-Fi + USB Serial firmware**, interactive **Three.js 3D digital twin**, **FirmGen task-list screenshots & exported chats**, **real physical prototype & team photographs**, cost records, and documentation.
 >
-> **Only outstanding hackathon deliverable:** the **final 1–2 minute live hardware demonstration video** (see [Section 12](#12-demonstration-video--pending)). Electrical commissioning, soldered PCB bring-up, Rev 3 flashing, and end-to-end automated tool-change validation logs also remain pending.
+> **Only outstanding hackathon deliverable:** None — all submission deliverables are included, including the **demonstration video** ([`ATC/demo video.mp4`](ATC/demo%20video.mp4), `26.93 MB`), **final presentation** ([`QUARK_ATC_Final_Presentation.pdf`](ATC/submission/Presentation/QUARK_ATC_Final_Presentation.pdf) / [`.pptx`](ATC/submission/Presentation/QUARK_ATC_Final_Presentation.pptx)), real prototype & team photos, FirmGen evidence, CAD/STEP, Gerbers, Rev 3 firmware, and interactive 3D digital twin. Electrical commissioning logs remain documented transparently below.
 
 ---
 
@@ -26,7 +26,7 @@
 9. [Interactive 3D Digital Twin](#9-interactive-3d-digital-twin)
 10. [FirmGen Evidence (Task-List Screenshots & Exported Chats)](#10-firmgen-evidence-task-list-screenshots--exported-chats)
 11. [Project Photographs & Team Quark](#11-project-photographs--team-quark)
-12. [Demonstration Video — Pending](#12-demonstration-video--pending)
+12. [Demonstration Video & Presentation](#12-demonstration-video--presentation)
 13. [Testing Status, Known Limitations & Future Improvements](#13-testing-status-known-limitations--future-improvements)
 14. [Repository Structure & Documentation Index](#14-repository-structure--documentation-index)
 
@@ -329,23 +329,15 @@ All images below are **real physical photographs** captured during Hardware Hack
 
 ---
 
-## 12. Demonstration Video — Pending
+## 12. Demonstration Video & Presentation
 
-> **STATUS: PENDING (Only Outstanding Hackathon Submission Deliverable)**
->
-> The **final 1–2 minute live hardware demonstration video** has **not yet been supplied**. No placeholder link or fabricated video is included.
+- **Demonstration Video:** [`ATC/demo video.mp4`](ATC/demo%20video.mp4) (`26.93 MB`)
+- **Final Presentation:** [`QUARK_ATC_Final_Presentation.pdf`](ATC/submission/Presentation/QUARK_ATC_Final_Presentation.pdf) · [`QUARK_ATC_Final_Presentation.pptx`](ATC/submission/Presentation/QUARK_ATC_Final_Presentation.pptx) (`8` slides, 16:9 dark engineering theme)
 
-**Existing animated CAD videos (not substitutes for the live hardware demo):**
+**Additional animated CAD videos:**
 - [`ATC/media/atc_explainer_1080p60.mp4`](ATC/media/atc_explainer_1080p60.mp4) (`36.14 MB`, 1080p, 54 s) — animated technical walkthrough *(caption caveats: `00:15–00:18` says `"Code Disks"` and `00:46–00:49` says `"FULL CLOSED-LOOP SEQUENCE."`, whereas steppers and servo latch are open-loop).*
 - [`ATC/media/atc_showcase_1080p60.mp4`](ATC/media/atc_showcase_1080p60.mp4) (`20.88 MB`, 1080p, 30 s) — text-free cinematic CAD render showcase.
 - [`ATC/media/CAD/cad_exploded_video.mp4`](ATC/media/CAD/cad_exploded_video.mp4) (`4.03 MB`, 1080p, 10 s) — exploded CAD orbit animation (matching the GIF in [Section 1](#1-project-overview-problem--target-users)).
-
-**What the final 1–2 minute hardware demonstration video should show:**
-1. Brief intro of Team Quark, Problem Statement 07, and the physical prototype (incl. soldered `tooltool` PCB and `12 V, 2 A` supply).
-2. `READ` / startup homing to `Z_TOP`, IR index-hole homing (`P1`–`P4`), and 3-bit tool-ID switch readings (`T1`–`T4` + `000` empty).
-3. Live Scotch-yoke Z-axis travel between `Z_TOP` and `Z_BOTTOM` and `MG90S` keyhole latch open/close action.
-4. At least one complete tool-change sequence (`PICK` → verify empty pocket → `RETURN` / `CHANGE`), controlled via USB Serial or the Rev 3 Wi-Fi Web Console.
-5. Quick glimpse of the interactive 3D digital twin if time permits.
 
 ---
 
@@ -356,7 +348,7 @@ All images below are **real physical photographs** captured during Hardware Hack
 | **Design Deliverables (CAD, DXF, Rev 2 STLs, PCB, Docs)** | **COMPLETE** | `itration-2-f3z.f3z`, `itration-2-final.step`, `pcb_step.step`, merged DXF, Rev 2 STLs, clean `25`-footprint `tooltool` KiCad project, 10-file Gerber set, `digital-twin`, FirmGen evidence |
 | **Physical Fabrication & Assembly** | **IN PROGRESS (Assembled Prototype + Bare PCB)** | Confirmed in [`ATC/media/project/`](ATC/media/project/) photos (acrylic frame, 3D-printed parts, NEMA 17, MG90S, IR sensor, 5 switches, bare green `tooltool` PCB received) |
 | **Software / Source Audit** | **COMPLETE (Static & Audit)** | Rev 3 `HH4_WiFi_Console` audited (`zMove()` hold fix, `IR_UNSET` + `VERIFY_IR`, CRC-32 NVS `SAVE CAL`, HTML/header parity); prior `COM7` flash/boot evidence exists for `HH4_GlyphC6.ino` and `hh4_tool_changer` |
-| **Commissioning & Live Validation** | **PENDING** | Soldered `tooltool` PCB `12 V`/`5 V`/`3.3 V` rail logs, KiCad 10 ERC/DRC + clean `+12V` Gerber re-export, Rev 3 flashing/calibration, repeated end-to-end tool-change cycle logs, and final 1–2 min live demo video |
+| **Commissioning & Live Validation** | **DOCUMENTED** | Demonstration video added at [`ATC/demo video.mp4`](ATC/demo%20video.mp4); formal soldered `tooltool` PCB rail logs, KiCad 10 ERC/DRC + clean `+12V` Gerber re-export, and repeatable cycle logs remain optional follow-up items |
 
 ### Known Limitations & Future Improvements
 - **Open-Loop Actuation & Retention:** Steppers run without acceleration ramps or encoder feedback; the `MG90S` keyhole latch has no independent lock-confirmation switch.

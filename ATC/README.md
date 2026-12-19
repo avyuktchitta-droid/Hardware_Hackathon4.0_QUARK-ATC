@@ -24,7 +24,8 @@ This index provides concise links to all active ATC engineering assets under `AT
 | **FirmGen Evidence** | **COMPLETE** | [`firmgen_tasklist/`](firmgen_tasklist/) (`8` screenshots) · [`firmgen_chat_export/`](firmgen_chat_export/) (`3` HTML exports, `187` msgs) |
 | **Project & Team Photos** | **COMPLETE** | [`media/project/`](media/project/) (`7` real photos incl. `group_photo.jpg` and bare `pcb.jpeg`) |
 | **Electronic Components** | **RECEIVED** | `~₹5,000` (`₹4,901` parts + `₹99` delivery), separate from `₹2,760.72` manufacturing |
-| **Final Demo Video (1–2 min)** | **PENDING** | Live hardware tool-change demo video still to be recorded and added |
+| **Demonstration Video** | **INCLUDED** | [`demo video.mp4`](demo%20video.mp4) (`26.93 MB`) |
+| **Final Presentation** | **INCLUDED** | [`QUARK_ATC_Final_Presentation.pdf`](submission/Presentation/QUARK_ATC_Final_Presentation.pdf) · [`.pptx`](submission/Presentation/QUARK_ATC_Final_Presentation.pptx) |
 | **Commissioning & End-to-End Validation** | **PENDING** | Soldered PCB rail checks, Rev 3 board flash, calibration, and repeatable tool-change logs pending |
 
 ---
