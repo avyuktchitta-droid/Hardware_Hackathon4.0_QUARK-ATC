@@ -2,7 +2,7 @@
 
 **Project:** PCB Cupid Hardware Hackathon 4.0 — Problem Statement 07  
 **Active Repository Root:** `ATC/` (referenced from root [`README.md`](../../README.md))  
-**Current Revisions:** Laser DXF = `ATC_laser_cutting_merged.dxf` | 3D Printing = Revision 2 (2 STLs) | KiCad = Clean `25`-footprint `tooltool` (`70.20 × 57.75 mm`, fresh Gerbers required) | Active Firmware = `Arduino/HH4_WiFi_Console/` (**Rev 3**)
+**Current Revisions:** Laser DXF = `ATC_laser_cutting_merged.dxf` | 3D Printing = Revision 2 (2 STLs) | KiCad = Clean `25`-footprint `tooltool` (`70.20 × 57.75 mm`, 10-file `gerbers/` present) | Active Firmware = `Arduino/HH4_WiFi_Console/` (**Rev 3**) | Digital Twin = `ATC/digital-twin/` | FirmGen = 8 screenshots + 3 exported chats | Photos = 7 real photos (`ATC/media/project/`)
 
 ---
 
@@ -28,7 +28,8 @@
 | `ATC/hardware/Electronics/tooltool.kicad_sch` | KiCad 10 Schematic | `194,418 B` — `+12V` power net and `"Extra 12V"` caption on `J12` | **CURRENT** |
 | `ATC/hardware/Electronics/tooltool.kicad_pcb` | KiCad 10 PCB | Clean `484,043 B` — **`25` ATC footprints**, `70.20 × 57.75 mm`, `133` segments, `52` vias, `1` zone, synchronised on `"+12V"` | **CURRENT** |
 | `ATC/hardware/Electronics/.gitignore` | Config | Excludes `.history/`, `*-backups/`, `*.kicad_prl`, `*.lck` | **CURRENT** |
-| *(Pending fresh export)* | Gerbers & Drills | Fresh 10-file Gerber + drill export from clean `tooltool.kicad_pcb` pending *(old `2026-12-17` multi-board Gerbers and `1.89 MB` PCB removed)* | **PENDING** |
+| `ATC/hardware/Electronics/gerbers/` | Gerbers & Drills (10 files) | `F_Cu`, `B_Cu`, `F_Mask`, `B_Mask`, `F_Silkscreen`, `B_Silkscreen`, `Edge_Cuts`, `job.gbrjob`, `PTH.drl`, `NPTH.drl` — geometry, `52` vias & drills match `70.20 × 57.75 mm` PCB *(exported `2026-12-17`: embedded `%TO.N,+24V*%` attr predates `+12V` rename)* | **CURRENT (Metadata Caveat)** |
+| `ATC/media/PCB/pcb_step.step` | PCB 3D STEP | KiCad 10 electronic assembly STEP (`9.66 MB`, `tooltool_copper`/`pad`/`via`) | **CURRENT** |
 
 ---
 
@@ -55,7 +56,13 @@
 | `ATC/hardware/Mechanical/STEP/itration-2-final.step` | Neutral CAD (STEP) | Complete STEP export (`26.98 MB`) | **CURRENT** |
 | `ATC/hardware/Mechanical/Laser_Cutting/DXF/ATC_laser_cutting_merged.dxf` | Mechanical CAD (DXF) | Single consolidated 3 mm DXF (`566.80 × 321.84 mm`, 16 parts `A01`–`A13a–d`) | **CURRENT** |
 | `ATC/media/CAD/` | Media (CAD) | `complete_cad_assembly.jpeg`, `cad_exploded_view.jpeg`, **`cad_exploded_video.gif` (`19.70 MB`)**, `cad_exploded_video.mp4` (`4.03 MB`), `carousel_and_tool_id_closeup.jpeg`, `gripper_latch_and_z_axis_closeup.jpeg` | **CURRENT** |
-| `ATC/media/PCB/` | Media (PCB) | `pcb_schematic_reference.jpeg` (`Extra 12V`), `pcb_layout_reference.jpeg` (`70.20 × 57.75 mm` clean PCB) | **CURRENT** |
+| `ATC/media/stills/` | Media (QHD Renders) | `still_01_hero_assembled.png` through `still_08_tool_lift_action.png` (`2560×1440`, `26.42 MB` total) | **CURRENT** |
+| `ATC/media/atc_explainer_1080p60.mp4`, `atc_showcase_1080p60.mp4` | Media (CAD Videos) | `54 s` (`36.14 MB`) animated walkthrough & `30 s` (`20.88 MB`) cinematic render showcase *(not substitutes for live hardware demo)* | **CURRENT** |
+| `ATC/media/PCB/` | Media (PCB) | `pcb_schematic_reference.jpeg` (`Extra 12V`), `pcb_layout_reference.jpeg`, `pcb_front.jpeg`, `pcb_back.jpeg`, `pcb_step.step` (`9.66 MB`) | **CURRENT** |
+| `ATC/media/project/` | Real Project & Team Photos | `group_photo.jpg`, `assembly.jpeg`, `carousel.jpeg`, `latching_lock.jpeg`, `limit_switch.jpeg`, `pcb.jpeg` (bare green `tooltool` PCB), `scotch_yoke.jpeg` | **CURRENT** |
+| `ATC/digital-twin/` | Interactive 3D Digital Twin | Vite 6 + TypeScript 5.7 + Three.js 0.172 web app, `public/models/atc.glb` (`7.51 MB`), `README.md` (`node_modules/` & `dist/` gitignored) | **CURRENT (Sim Only)** |
+| `ATC/firmgen_tasklist/` | FirmGen Evidence | `8` screenshots (`image.png`, `image (1).png`–`image (7).png`): `13/16 done` task list + wireless console task plan | **CURRENT** |
+| `ATC/firmgen_chat_export/` | FirmGen Evidence | `3` exported HTML chats (`187` msgs total): `chat-0a6a344c-*.html`, `chat-1dbad83e-*.html`, `chat-8970747b-*.html` | **CURRENT** |
 | `ATC/docs/Mechanical_Design/mechanical_design_context.md` | Mechanical Docs | `itration-2` geometry, parts, fasteners, assembly sequence | **CURRENT** |
 | `ATC/docs/Electronics/electronics_and_pcb_guide.md` | Electronics Docs | `12 V, 2 A` power, connector tables, verification plan | **CURRENT** |
 | `ATC/docs/Fabrication/3d_printing_revision_history.md` | Fabrication Docs | Rev 1 (`REJECTED`) vs Rev 2 (`CURRENT`) log | **CURRENT** |
@@ -68,6 +75,6 @@
 
 ## 5. Removed / Excluded Items
 
-- **Removed directories/files:** `In_progress/`, `ATC/firmware/FIRMWARE.zip`, `ATC/hardware/Mechanical/Fusion360/itration-2.obj`, superseded `3D_Printing/Archive/` STLs, old multi-board `KiCad/Archive/` PCB, old `Manufacturing/` Gerbers, and empty placeholder directories (`docs/*`, `my_firmware/`, `KiCad/{Libraries,PCB,Schematic}`, `media/{Assembly,Renders}`).
-- **Excluded local KiCad temp files:** `.history/`, `tooltool-backups/`, `tooltool.kicad_prl`, `*.lck`, `sch_data.json`.
-- **Not included / obsolete:** `working.mp4` (obsolete), first-round judging presentation (not required).
+- **Removed directories/files:** `In_progress/`, `ATC/firmware/FIRMWARE.zip`, `ATC/hardware/Mechanical/Fusion360/itration-2.obj`, `ATC/media/imgs/` (`22` redundant `720p` duplicates/video frame grabs), superseded `3D_Printing/Archive/` STLs, old multi-board `KiCad/Archive/` PCB, and empty placeholder directories.
+- **Excluded via `.gitignore`:** `.history/`, `*-backups/`, `*.kicad_prl`, `*.lck`, `**/.firmgen/docs/api/`, `ATC/digital-twin/node_modules/`, `ATC/digital-twin/dist/`, `ATC/digital-twin/.vite/`.
+- **Not included / obsolete:** `working.mp4` (obsolete), first-round judging presentation (not required), final 1–2 min live hardware demonstration video (**PENDING**).

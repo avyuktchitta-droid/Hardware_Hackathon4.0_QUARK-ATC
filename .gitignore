@@ -31,3 +31,8 @@ desktop.ini
 
 # Auto-generated firmware Doxygen output (kept locally on disk; verification logs remain tracked)
 **/.firmgen/docs/api/
+
+# Digital twin dependencies and build outputs (reproducible via npm install && npm run build)
+ATC/digital-twin/node_modules/
+ATC/digital-twin/dist/
+ATC/digital-twin/.vite/

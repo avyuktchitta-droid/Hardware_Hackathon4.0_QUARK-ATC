@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATC Digital Twin — Team Quark (HH4 PS07)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="crown-icon" fill="currentColor">
+              <path d="M4 17h16v2H4v-2zm0-9 4.5 3.5L12 6l3.5 5.5L20 8l-1.5 7h-13L4 8z" />
+            </svg>
+          </div>
+          <div>
+            <h1>Automatic Tool Changer <span class="tag">Digital Twin</span></h1>
+            <p class="subtitle">Team Quark · 4-Position Carousel + Scotch-Yoke Lift + Keyhole Latch</p>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="mode-switch" role="tablist" aria-label="View Mode">
+            <button id="btn-mode-simple" class="mode-btn active" role="tab" aria-selected="true">Simple View</button>
+            <button id="btn-mode-usage" class="mode-btn" role="tab" aria-selected="false">Usage &amp; Analytics</button>
+            <button id="btn-mode-eng" class="mode-btn" role="tab" aria-selected="false">Engineering &amp; Firmware</button>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="matrix-dots" aria-hidden="true">
+            <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            <i></i><i></i><i></i>
+          </div>
+          <div class="status-pill" id="pill-mode">
+            <span class="lamp" id="lamp-state"></span>
+            <span id="txt-state">AUTO · READY</span>
+          </div>
+          <button id="btn-estop" class="estop-btn" title="Emergency Stop (halts all motion immediately)">STOP</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- 3D Viewport -->
+        <section class="viewport-pane" aria-label="3D Interactive Digital Twin">
+          <div class="atmo-overlay" aria-hidden="true"></div>
+          <div id="canvas-container" class="canvas-container"></div>
+
+          <!-- 3D Callout Overlay -->
+          <div id="callouts-layer" class="callouts-layer"></div>
+
+          <!-- Top-left Live Narration Card -->
+          <div class="hud-top">
+            <div class="narration-card" id="narration-card">
+              <div class="narration-header">
+                <span class="step-badge" id="step-badge">IDLE</span>
+                <span class="spindle-chip" id="spindle-chip">Spindle: Empty</span>
+              </div>
+              <div class="narration-title" id="narration-title">Ready to Change Tools</div>
+              <div class="narration-desc" id="narration-desc">
+                Click any tool card (A–D) to watch a swap, or use the Slot Rearranger to move tools between pockets.
+              </div>
+              <div class="progress-track" id="progress-track" hidden>
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top-right quick visual toggles -->
+          <div class="hud-tools">
+            <div class="pill-group">
+              <button id="btn-xray" class="hud-btn" title="Make orange head semi-transparent to see the keyhole latch inside">X-Ray Head</button>
+              <button id="btn-labels" class="hud-btn active" title="Show/hide subsystem labels on the 3D machine">Labels</button>
+              <button id="btn-explode-toggle" class="hud-btn" title="Toggle exploded assembly view">Explode</button>
+            </div>
+            <div class="explode-pop" id="explode-pop" hidden>
+              <label for="slider-explode">Explode <span id="val-explode">0%</span></label>
+              <input id="slider-explode" type="range" min="0" max="100" value="0" />
+            </div>
+          </div>
+
+          <!-- Bottom Camera Presets -->
+          <div class="hud-bottom">
+            <div class="cam-bar" role="group" aria-label="Camera Presets">
+              <button class="cam-btn active" data-cam="iso">Isometric</button>
+              <button class="cam-btn" data-cam="front">Front</button>
+              <button class="cam-btn" data-cam="side">Scotch Yoke</button>
+              <button class="cam-btn" data-cam="top">Carousel Top</button>
+              <button class="cam-btn" data-cam="latch">Latch Head</button>
+              <button class="cam-btn" data-cam="reader">ID Reader</button>
+            </div>
+            <div class="hint-text">Drag to orbit · Scroll to zoom · Click any part to inspect</div>
+          </div>
+
+          <!-- Selected Part Floating Inspector -->
+          <aside class="inspector-card" id="inspector-card" hidden>
+            <div class="inspector-head">
+              <div>
+                <span class="inspector-code" id="insp-code">P15</span>
+                <h3 id="insp-title">Head Housing</h3>
+              </div>
+              <button id="btn-close-insp" class="icon-close" aria-label="Close inspector">×</button>
+            </div>
+            <div class="inspector-tags" id="insp-tags"></div>
+            <p class="inspector-summary" id="insp-summary"></p>
+            <p class="inspector-how" id="insp-how"></p>
+          </aside>
+
+          <!-- Fault Banner -->
+          <div class="fault-banner" id="fault-banner" hidden>
+            <div>
+              <strong>STOPPED / FAULT:</strong> <span id="fault-msg">Emergency stop triggered.</span>
+            </div>
+            <button id="btn-recover" class="recover-btn">Clear &amp; Reset Twin</button>
+          </div>
+        </section>
+
+        <!-- Control Sidebar -->
+        <aside class="sidebar">
+          <!-- SIMPLE MODE PANEL -->
+          <div id="panel-simple" class="panel-body">
+            <!-- Slot Rearranger Algorithm Card -->
+            <div class="card highlight-card">
+              <div class="card-head">
+                <h2>Slot Rearrangement Planner</h2>
+                <span class="mini-note">Shortest-Path Algorithm</span>
+              </div>
+              <p class="card-desc">
+                Have an empty slot and want to move tools between pockets? Configure the current &amp; target slots—the planner finds the minimum-move sequence automatically.
+              </p>
+
+              <div class="preset-row">
+                <button id="btn-preset-3tool" class="btn accent-cyan">
+                  Load 3-Tool Example (Empty·A·B·C → C·Empty·B·A)
+                </button>
+                <button id="btn-preset-4tool" class="btn" title="Restore all 4 tools in P1..P4">
+                  4-Tool Reset
+                </button>
+              </div>
+
+              <div class="planner-grid">
+                <div class="planner-col">
+                  <div class="planner-col-title">Current Slots (Live)</div>
+                  <div class="slot-rows" id="start-slots"></div>
+                </div>
+                <div class="planner-col">
+                  <div class="planner-col-title">Target Slots (Goal)</div>
+                  <div class="slot-rows" id="goal-slots"></div>
+                </div>
+              </div>
+
+              <div class="plan-preview" id="plan-preview">
+                <div class="plan-summary" id="plan-summary"></div>
+                <div class="plan-steps" id="plan-steps"></div>
+              </div>
+
+              <button id="btn-run-plan" class="btn accent full">Run Rearrangement Sequence</button>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Pick or Swap a Tool</h2>
+                <span class="mini-note" id="map-badge">Map Synced</span>
+              </div>
+              <div class="tool-grid" id="tool-grid"></div>
+              <div class="return-row">
+                <button id="btn-return" class="btn full" disabled>Return Held Tool to Empty Pocket</button>
+              </div>
+              <div class="action-row" style="margin-top: 8px;">
+                <button id="btn-init" class="btn primary-soft">Scan Pockets (INIT)</button>
+                <button id="btn-demo-cycle" class="btn">Auto Demo Cycle</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Live Sensors</h2>
+                <span class="mini-note">Real-time hardware state</span>
+              </div>
+              <div class="sensor-cards">
+                <div class="sensor-box">
+                  <span class="s-label">3-Bit Tool ID Reader</span>
+                  <div class="bit-row">
+                    <span class="bit" id="bit-s2">S2: 0</span>
+                    <span class="bit" id="bit-s1">S1: 0</span>
+                    <span class="bit" id="bit-s0">S0: 0</span>
+                  </div>
+                  <div class="s-val" id="val-id-readout">Empty (000)</div>
+                </div>
+                <div class="sensor-box">
+                  <span class="s-label">IR Hole Index</span>
+                  <div class="s-val" id="val-ir-simple">Aligned (Hole)</div>
+                  <div class="s-sub" id="val-pocket-simple">Station: Pocket P1</div>
+                </div>
+                <div class="sensor-box">
+                  <span class="s-label">Z-Lift Position</span>
+                  <div class="s-val" id="val-z-simple">Z_TOP (Clear)</div>
+                  <div class="s-sub" id="val-z-mm">77.5 mm · Crank +79°</div>
+                </div>
+                <div class="sensor-box">
+                  <span class="s-label">Keyhole Latch</span>
+                  <div class="s-val" id="val-latch-simple">OPEN (0°)</div>
+                  <div class="s-sub" id="val-latch-sub">MG90S 1100 µs</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Explore Subsystems</h2>
+                <span class="mini-note">Click to focus</span>
+              </div>
+              <div class="subsystem-list" id="subsystem-list"></div>
+            </div>
+          </div>
+
+          <!-- USAGE & ANALYTICS PANEL -->
+          <div id="panel-usage" class="panel-body" hidden>
+            <div class="card highlight-card">
+              <div class="card-head">
+                <h2>Spindle &amp; Tool Life Overview</h2>
+                <span class="mini-note" id="usage-persist-badge">Auto-Saved</span>
+              </div>
+              <div class="kpi-grid">
+                <div class="kpi-box">
+                  <span class="kpi-label">Total Spindle Time</span>
+                  <strong class="kpi-val" id="kpi-total-hrs">0.00 h</strong>
+                  <span class="kpi-sub" id="kpi-total-hms">00m 00s logged</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">Loads &amp; Transfers</span>
+                  <strong class="kpi-val" id="kpi-changes">0</strong>
+                  <span class="kpi-sub" id="kpi-transfers">0 slot transfers</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">Most Used Tool</span>
+                  <strong class="kpi-val" id="kpi-top-tool">—</strong>
+                  <span class="kpi-sub" id="kpi-top-hrs">Load a tool to track</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">Mechanical Cycles</span>
+                  <strong class="kpi-val" id="kpi-zstrokes">0 Z</strong>
+                  <span class="kpi-sub" id="kpi-magdeg">0° carousel turns</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Usage Clock &amp; Job Simulator</h2>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="chk-pause-clock" />
+                  <span>Pause Clock</span>
+                </label>
+              </div>
+              <p class="card-desc">
+                Hours count automatically whenever a tool is loaded in the spindle. Speed up the clock or log a machining cycle to preview tool wear over hours of use.
+              </p>
+              <div class="scale-row" role="group" aria-label="Usage Time Scale">
+                <button class="scale-btn active" data-scale="1">1× Real-Time</button>
+                <button class="scale-btn" data-scale="60">60× (1s = 1m)</button>
+                <button class="scale-btn" data-scale="3600">3600× (1s = 1h)</button>
+              </div>
+              <div class="sim-job-row">
+                <select id="sel-job-tool" class="slot-select" aria-label="Tool for simulated hours">
+                  <option value="held">Held Tool (or T1)</option>
+                  <option value="1">Tool A (T1)</option>
+                  <option value="2">Tool B (T2)</option>
+                  <option value="3">Tool C (T3)</option>
+                  <option value="4">Tool D (T4)</option>
+                </select>
+                <button class="btn-xs job-add-btn" data-hrs="0.5">+0.5h</button>
+                <button class="btn-xs job-add-btn" data-hrs="1">+1.0h</button>
+                <button class="btn-xs job-add-btn" data-hrs="2.5">+2.5h</button>
+              </div>
+              <div class="action-row" style="margin-top: 9px;">
+                <button id="btn-export-csv" class="btn primary-soft">Export CSV Report</button>
+                <button id="btn-reset-usage" class="btn">Reset All Usage Data</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Per-Tool Hours &amp; Wear Tracking</h2>
+                <span class="mini-note">Editable Rated Life</span>
+              </div>
+              <div class="usage-tools-list" id="usage-tools-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Activity &amp; Tool History Log</h2>
+                <span class="mini-note" id="usage-event-count">0 events</span>
+              </div>
+              <div class="usage-log" id="usage-log"></div>
+            </div>
+          </div>
+
+          <!-- ENGINEERING & FIRMWARE MODE PANEL -->
+          <div id="panel-eng" class="panel-body" hidden>
+            <div class="card">
+              <div class="card-head">
+                <h2>Manual Actuators &amp; Safety Interlock</h2>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="chk-interlock" checked />
+                  <span>AUTO Interlock</span>
+                </label>
+              </div>
+              <div class="slider-group">
+                <div class="slider-item">
+                  <div class="slider-lbl">
+                    <span>Carousel Angle (28BYJ-48)</span>
+                    <strong id="eng-mag-val">0.0°</strong>
+                  </div>
+                  <input id="slider-mag" type="range" min="-360" max="360" step="0.5" value="0" />
+                </div>
+                <div class="slider-item">
+                  <div class="slider-lbl">
+                    <span>Scotch-Yoke Crank (NEMA 17)</span>
+                    <strong id="eng-crank-val">+79.2°</strong>
+                  </div>
+                  <input id="slider-crank" type="range" min="-79.1" max="79.2" step="0.2" value="79.2" />
+                </div>
+                <div class="slider-item">
+                  <div class="slider-lbl">
+                    <span>Keyhole Latch (MG90S PWM)</span>
+                    <strong id="eng-latch-val">0.0° (1100 µs)</strong>
+                  </div>
+                  <input id="slider-latch" type="range" min="-53.5" max="0" step="0.5" value="0" />
+                </div>
+                <div class="slider-item">
+                  <div class="slider-lbl">
+                    <span>Animation Speed</span>
+                    <strong id="eng-speed-val">1.0×</strong>
+                  </div>
+                  <input id="slider-speed" type="range" min="0.5" max="4" step="0.5" value="1" />
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Glyph ESP32-C6 GPIO Telemetry</h2>
+                <span class="mini-note">HH4_GlyphC6.ino</span>
+              </div>
+              <div class="gpio-grid" id="gpio-grid"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>Firmware Serial Console (115200 baud)</h2>
+                <button id="btn-clear-log" class="btn-xs">Clear</button>
+              </div>
+              <div class="console-log" id="console-log"></div>
+              <form id="console-form" class="console-form">
+                <input
+                  id="console-input"
+                  type="text"
+                  placeholder="HELP, STATUS, INIT, PICK T1, TRANSFER T3 P1, CHANGE T4..."
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn-send">Send</button>
+              </form>
+              <div class="quick-cmds">
+                <button class="cmd-chip" data-cmd="HELP">HELP</button>
+                <button class="cmd-chip" data-cmd="STATUS">STATUS</button>
+                <button class="cmd-chip" data-cmd="READ">READ</button>
+                <button class="cmd-chip" data-cmd="LIST">LIST</button>
+                <button class="cmd-chip" data-cmd="INIT">INIT</button>
+                <button class="cmd-chip" data-cmd="PICK T1">PICK T1</button>
+                <button class="cmd-chip" data-cmd="TRANSFER T3 P1">TRANSFER T3 P1</button>
+                <button class="cmd-chip" data-cmd="RETURN">RETURN</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
