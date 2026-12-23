@@ -240,6 +240,7 @@ The single active Wi-Fi + USB Serial firmware is **Revision 3** (`41,414 B`, `1,
 
 - **Active Rev 3:** [`ATC/firmware/FIRMWARE/Arduino/HH4_WiFi_Console/`](ATC/firmware/FIRMWARE/Arduino/HH4_WiFi_Console/) ([`HH4_GlyphC6_wifi.ino`](ATC/firmware/FIRMWARE/Arduino/HH4_WiFi_Console/HH4_GlyphC6_wifi/HH4_GlyphC6_wifi.ino), [`index_html.h`](ATC/firmware/FIRMWARE/Arduino/HH4_WiFi_Console/HH4_GlyphC6_wifi/index_html.h), [`HH4_WiFi_Console.html`](ATC/firmware/FIRMWARE/Arduino/HH4_WiFi_Console/HH4_WiFi_Console.html), [`README.md`](ATC/firmware/FIRMWARE/Arduino/HH4_WiFi_Console/README.md))
 - **Wired USB Serial Bench Reference:** [`ATC/firmware/FIRMWARE/Arduino/HH4_GlyphC6/HH4_GlyphC6.ino`](ATC/firmware/FIRMWARE/Arduino/HH4_GlyphC6/HH4_GlyphC6.ino) (`743` lines, `COM7` flash/boot log)
+- **Alternate No-IR Fallback (`HH4_ContactIndex`):** [`ATC/firmware/FIRMWARE/Arduino/HH4_ContactIndex/HH4_ContactIndex.ino`](ATC/firmware/FIRMWARE/Arduino/HH4_ContactIndex/HH4_ContactIndex.ino) (`764` lines, USB Serial only, indexes via the 3 tool-ID limit switches without `GPIO 4` IR)
 - **Archived Revisions:** [`HH4_WiFi_Console_v1/`](ATC/firmware/FIRMWARE/Archive/HH4_WiFi_Console_v1/) & [`HH4_WiFi_Console_v2/`](ATC/firmware/FIRMWARE/Archive/HH4_WiFi_Console_v2/)
 - **Experimental ESP-IDF Ports (not PCB-ready):** [`hh4_tool_changer/`](ATC/firmware/FIRMWARE/ESP_IDF/hh4_tool_changer/) & [`hh4_wireless/`](ATC/firmware/FIRMWARE/ESP_IDF/hh4_wireless/) (`UART_NUM_0` on NC pins `16/17`, `2 MB` flash cfg)
 

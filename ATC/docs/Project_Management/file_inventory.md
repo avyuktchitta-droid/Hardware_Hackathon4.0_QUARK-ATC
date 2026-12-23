@@ -39,6 +39,7 @@
 |---|---|---|---|
 | `ATC/firmware/FIRMWARE/Arduino/HH4_WiFi_Console/` | Firmware (Arduino-ESP32 + Web) | **ACTIVE Rev 3** (`41,414 B`, `1,037` L): `zMove()` top-hold fix, `IR_UNSET = -1`, CRC-32 NVS `SAVE CAL`, `VERIFY_IR`, `CAL completeness=` + HTML/JS console | **IMPLEMENTED IN SOFTWARE** / **SOURCE-AUDITED** |
 | `ATC/firmware/FIRMWARE/Arduino/HH4_GlyphC6/` | Firmware (Arduino-ESP32) | Minimal wired USB Serial bench reference (`743` L), `COM7` flash log | **IMPLEMENTED IN SOFTWARE** / **TESTED ON DEVELOPMENT BOARD** |
+| `ATC/firmware/FIRMWARE/Arduino/HH4_ContactIndex/` | Firmware (Arduino-ESP32) | Alternate no-IR contact-indexed variant (`30,156 B`, `764` L; moved from `ATC/HH4_ContactIndex/`); indexes via `GPIO 3/2/1` tool contacts only | **IMPLEMENTED IN SOFTWARE** *(alternate)* |
 | `ATC/firmware/FIRMWARE/Archive/HH4_WiFi_Console_v2/` | Firmware Archive | Prior `911`-line Wi-Fi `.ino` (`36,161 B`) + v2 UI assets + `README.md` | **SUPERSEDED** |
 | `ATC/firmware/FIRMWARE/Archive/HH4_WiFi_Console_v1/` | Firmware Archive | Initial `902`-line Wi-Fi `.ino` (`35,260 B`) + old `README.md` | **SUPERSEDED** |
 | `ATC/firmware/FIRMWARE/ESP_IDF/hh4_tool_changer/` | Firmware (ESP-IDF v5.5) | 4-task RTOS + `GPTimer` + `UART_NUM_0` (`GPIO 16/17` NC on PCB, `2 MB` flash cfg) | **EXPERIMENTAL** |

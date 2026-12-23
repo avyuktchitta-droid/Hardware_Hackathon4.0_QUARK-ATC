@@ -20,6 +20,7 @@ This index provides concise links to all active ATC engineering assets under `AT
 | **Gerber & Drill Exports (10 files)** | **PRESENT (Stale `+24V` net attr)** | [`hardware/Electronics/gerbers/`](hardware/Electronics/gerbers/) — outline, drills & `52` vias match `tooltool.kicad_pcb`; exported `2026-12-17` before `+12V` rename |
 | **Active Firmware (`HH4_WiFi_Console` Rev 3)** | **SOURCE-AUDITED** | [`Arduino/HH4_WiFi_Console/`](firmware/FIRMWARE/Arduino/HH4_WiFi_Console/) (`41,414 B`, `1,037` L — NVS `SAVE CAL`, `IR_UNSET`, `zMove()` hold fix) |
 | **Wired Bench Reference (`HH4_GlyphC6`)** | **TESTED ON DEV BOARD (Flash/Boot)** | [`Arduino/HH4_GlyphC6/`](firmware/FIRMWARE/Arduino/HH4_GlyphC6/HH4_GlyphC6.ino) (`29,051 B`, `743` L — `COM7` flash log) |
+| **No-IR Alternate (`HH4_ContactIndex`)** | **ALTERNATE VARIANT** | [`Arduino/HH4_ContactIndex/`](firmware/FIRMWARE/Arduino/HH4_ContactIndex/HH4_ContactIndex.ino) (`30,156 B`, `764` L — indexes via 3 tool-ID switches only) |
 | **Interactive 3D Digital Twin** | **COMPLETE (Simulation Only)** | [`digital-twin/`](digital-twin/) ([`README.md`](digital-twin/README.md) — Vite + TypeScript + Three.js + `atc.glb`) |
 | **FirmGen Evidence** | **COMPLETE** | [`firmgen_tasklist/`](firmgen_tasklist/) (`8` screenshots) · [`firmgen_chat_export/`](firmgen_chat_export/) (`3` HTML exports, `187` msgs) |
 | **Project & Team Photos** | **COMPLETE** | [`media/project/`](media/project/) (`7` real photos incl. `group_photo.jpg` and bare `pcb.jpeg`) |
